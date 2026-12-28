@@ -6656,7 +6656,7 @@ do
             Target = "crosshairs",
             Location = "location-pin",
             Shopping = "shopping-basket",
-            Sun = "sun",
+            Sun = "sun",`r`n            Star = "star",
             Check = "check",
             Close = "x",
             Plus = "plus-large",
@@ -6672,3 +6672,4 @@ end
 
 local env = getgenv and getgenv() or _G
 return env.Grosstar or env.__GROSSTAR_LIBRARY or env.GrossHubUI
+

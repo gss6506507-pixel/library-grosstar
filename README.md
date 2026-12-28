@@ -13,7 +13,7 @@ Carregue a biblioteca e use o retorno como `Grosstar`:
 
 ```lua
 local Grosstar = loadstring(game:HttpGet(
-    "https://raw.githubusercontent.com/SEU_USUARIO/library-grosstar/main/src/Grosstar.lua"
+    "https://raw.githubusercontent.com/gss6506507-pixel/library-grosstar/main/src/Grosstar.lua"
 ))()
 
 local window = Grosstar:CreateWindow({
@@ -45,3 +45,4 @@ Também é possível usar diretamente nomes do catálogo, como `"home"`, `"eye"`
 ## Observações
 
 O exemplo usa callbacks vazios para demonstrar apenas a camada visual. A biblioteca mantém as funções de configuração, unload, abas, grupos, toggles, sliders, keybinds e botões da UI original.
+
