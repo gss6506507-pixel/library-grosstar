@@ -1,79 +1,144 @@
-﻿-- Grosstar: exemplo de uso da biblioteca e do catálogo de ícones.
--- O arquivo da library deve ser carregado antes deste exemplo.
+--[=[
+    Grosstar - Example
+    Teste: RightShift fecha/abre o menu.
+]=]
 
-local Grosstar = loadstring(game:HttpGet(
-    "https://raw.githubusercontent.com/SEU_USUARIO/library-grosstar/main/src/Grosstar.lua"
+local Library = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/gss6506507-pixel/library-grosstar/main/src/Grosstar.lua"
 ))()
 
-assert(Grosstar, "Grosstar não foi carregada")
+assert(Library, "Grosstar não foi carregada")
 
-local Icons = Grosstar.Icons
-local function noop()
-end
+local Icons = Library.Icons
 
-local window = Grosstar:CreateWindow({
+local Window = Library:CreateWindow({
     Id = "GrosstarExample",
-    Title = "Grosstar",
+    Title = "Grosstar Example",
     Accent = "Library",
     Subtitle = "Exemplo de UI reutilizável",
     Width = 720,
     Height = 500,
     ToggleButtonSize = 56,
-    ToggleButtonImage = "rbxassetid://120694317945692"
+    ToggleButtonImage = "rbxassetid://120694317945692",
 })
 
-window:SetUser({
-    Role = "Library Example"
+Window:SetUser({
+    Role = "Library Example",
 })
 
-local main = window:AddSideTab({
-    Name = "Principal",
+-- AddSideTab cria uma seção lateral.
+-- AddTopTab funciona como a subtab do exemplo original.
+local Main = Window:AddSideTab({
+    Name = "Main",
     Group = "Geral",
-    Icon = Icons.Home
+    Icon = Icons.Home,
 })
 
-local controls = main:AddTopTab({
-    Name = "Controles",
-    Icon = Icons.Settings
+local Combat = Main:AddTopTab({
+    Name = "Combat",
+    Icon = Icons.Target,
 })
 
-local group = controls:AddColumn():AddGroupBox("Demonstração")
-group:AddLabel("Grosstar carregada com sucesso")
-group:AddToggle({
-    Text = "Ativar recurso",
+local General = Main:AddTopTab({
+    Name = "General",
+    Icon = Icons.Settings,
+})
+
+local CombatGroup = Combat:AddColumn():AddGroupBox("Combat")
+
+local KillAura = CombatGroup:AddToggle({
+    Text = "Kill Aura",
+    Flag = "KillAura",
     Default = false,
-    Callback = noop
+    Callback = function(value)
+        Window:Notify({
+            Title = "Kill Aura",
+            Content = value and "Ativada" or "Desativada",
+            Duration = 2,
+        })
+    end,
 })
-group:AddSlider({
-    Text = "Intensidade",
-    Min = 0,
+
+local Enabled = CombatGroup:AddToggle({
+    Text = "Enabled",
+    Flag = "Enabled",
+    Default = false,
+    Callback = function(value)
+        Window:Notify({
+            Title = "Enabled",
+            Content = value and "Toggle ativado" or "Toggle desativado",
+            Duration = 2,
+        })
+    end,
+})
+
+local Speed = CombatGroup:AddSlider({
+    Text = "Speed",
+    Flag = "Speed",
+    Min = 1,
     Max = 100,
-    Default = 50,
-    Callback = noop
-})
-group:AddButton({
-    Text = "Testar ação",
-    Callback = noop
+    Default = 25,
+    Callback = function(value)
+        print("Speed:", value)
+    end,
 })
 
-local icons = window:AddSideTab({
-    Name = "Ícones",
+local GeneralGroup = General:AddColumn():AddGroupBox("General")
+
+local Mode = GeneralGroup:AddDropdown({
+    Text = "Mode",
+    Flag = "Mode",
+    Options = { "Normal", "Fast", "Silent" },
+    Default = "Normal",
+})
+
+local Message = GeneralGroup:AddTextbox({
+    Text = "Message",
+    Flag = "Message",
+    Default = "Grosstar funcionando",
+    Placeholder = "Digite uma mensagem",
+    Callback = function(text)
+        if text ~= "" then
+            Window:Notify({
+                Title = "Message",
+                Content = text,
+                Duration = 3,
+            })
+        end
+    end,
+})
+
+local IconsTab = Window:AddSideTab({
+    Name = "Icons",
     Group = "Catálogo",
-    Icon = Icons.Search
+    Icon = Icons.Search,
 })
 
-local iconTab = icons:AddTopTab({
+local IconExamples = IconsTab:AddTopTab({
     Name = "Roblox Icons",
-    Icon = Icons.Star or "star"
+    Icon = Icons.Star,
 })
 
-local iconGroup = iconTab:AddColumn():AddGroupBox("Ícones disponíveis")
-iconGroup:AddLabel("Home: " .. Icons.Home)
-iconGroup:AddLabel("Usuário: " .. Icons.User)
-iconGroup:AddLabel("Configurações: " .. Icons.Settings)
-iconGroup:AddLabel("Busca: " .. Icons.Search)
-iconGroup:AddLabel("Alvo: " .. Icons.Target)
-iconGroup:AddLabel("Localização: " .. Icons.Location)
-iconGroup:AddLabel("Escudo: " .. Icons.Shield)
+local IconGroup = IconExamples:AddColumn():AddGroupBox("Biblioteca de ícones")
+IconGroup:AddLabel("Home: " .. Icons.Home)
+IconGroup:AddLabel("Target: " .. Icons.Target)
+IconGroup:AddLabel("Settings: " .. Icons.Settings)
+IconGroup:AddLabel("Search: " .. Icons.Search)
+IconGroup:AddLabel("Eye: " .. Icons.Eye)
+IconGroup:AddLabel("Shield: " .. Icons.Shield)
+IconGroup:AddLabel("Location: " .. Icons.Location)
+IconGroup:AddLabel("Shopping: " .. Icons.Shopping)
+IconGroup:AddLabel("Sun: " .. Icons.Sun)
+IconGroup:AddLabel("Star: " .. Icons.Star)
 
-window:SetVisible(true)
+-- A implementação atual usa RightShift como tecla padrão de alternância.
+-- Window:AutoLoad("default") e Window:SetAutoLoad("default")
+-- não fazem parte da API pública atual da Grosstar.
+
+Window:SetVisible(true)
+
+Window:Notify({
+    Title = "Grosstar",
+    Content = "Pressione RightShift para abrir ou fechar o menu.",
+    Duration = 5,
+})
