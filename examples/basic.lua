@@ -3,7 +3,7 @@
     Teste: RightShift fecha/abre o menu.
 ]=]
 
-local Source = game:HttpGet(\n    "https://raw.githubusercontent.com/gss6506507-pixel/library-grosstar/main/src/Grosstar.lua?v=20261231"\n)\n\nlocal Loader, CompileError = loadstring(Source)\nassert(Loader, "Grosstar não compilou: " .. tostring(CompileError))\n\nlocal Library = Loader()
+local Source = game:HttpGet(\n    "https://raw.githubusercontent.com/gss6506507-pixel/library-grosstar/main/src/Grosstar.lua?v=20261231"\n)\n\nSource = Source:gsub("^\\239\\187\\191", "")\n\nlocal Loader, CompileError = loadstring(Source)\nassert(Loader, "Grosstar não compilou: " .. tostring(CompileError))\n\nlocal Library = Loader()
 
 assert(Library, "Grosstar não foi carregada")
 

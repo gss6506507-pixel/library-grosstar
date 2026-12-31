@@ -1,4 +1,4 @@
-﻿# library-grosstar
+# library-grosstar
 
 Biblioteca Lua de UI para Roblox, baseada na UI fornecida e organizada para reutilização. O pacote separa a implementação da biblioteca do código de exemplo e inclui uma fachada pública chamada `Grosstar`.
 
