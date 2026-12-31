@@ -1,7 +1,7 @@
 --[=[
     Grosstar - Example
     Teste: RightShift fecha/abre o menu.
-=]
+]=]
 
 local Source = game:HttpGet(
     "https://raw.githubusercontent.com/gss6506507-pixel/library-grosstar/main/src/Grosstar.lua?v=20261231"
