@@ -1,4 +1,4 @@
-﻿local Instance_ = Instance
+local Instance_ = Instance
 local instanceNew = Instance_ and Instance_.new
 local genv = getgenv and getgenv() or _G
 local __GROSSHUB_UI_V2_LIBRARY = genv.__GROSSHUB_UI_V2_LIBRARY
